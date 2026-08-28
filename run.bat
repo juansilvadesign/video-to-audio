@@ -25,8 +25,9 @@ if not exist "icons\" (
     echo [*] Assets directory found.
 )
 
-REM Define environment paths
-set "VENV_DIR=.env"
+REM Define environment paths (prefer .venv)
+set "VENV_DIR=.venv"
+if not exist "%VENV_DIR%\Scripts\activate.bat" if exist ".env\Scripts\activate.bat" set "VENV_DIR=.env"
 set "VENV_ACTIVATE=%VENV_DIR%\Scripts\activate.bat"
 
 REM Check for Virtual Environment
@@ -74,8 +75,8 @@ if !errorlevel! equ 0 (
     echo.
     echo Please install Python or set up the virtual environment:
     echo   1. Install Python from python.org
-    echo   2. Run 'python -m venv .env'
-    echo   3. Run '.env\Scripts\pip install -r requirements.txt'
+    echo   2. Run 'python -m venv .venv'
+    echo   3. Run '.venv\Scripts\pip install -r requirements.txt'
     echo.
     pause
     exit /b 1
